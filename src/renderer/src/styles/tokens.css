@@ -268,6 +268,35 @@
   --positive: #6ee7a8;
 }
 
+/* Glass on macOS: the window itself is see-through and the system blurs the
+   desktop behind it (Control Center's material). The painted room goes away;
+   a dark scrim and darker, rimmed tiles keep white text readable on any
+   wallpaper, a white one included. */
+:root[data-theme='glass'].native-glass {
+  --native-scrim: rgba(14, 14, 16, 0.52);
+  --pane-bg: rgba(20, 20, 22, 0.42);
+  --pane-border: rgba(255, 255, 255, 0.16);
+  --pane-highlight: rgba(255, 255, 255, 0.2);
+  --pane-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+  --panel: rgba(30, 30, 33, 0.58);
+  --panel-2: rgba(255, 255, 255, 0.09);
+  --panel-3: rgba(255, 255, 255, 0.15);
+  --panel-hover: rgba(44, 44, 48, 0.66);
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --card-highlight: rgba(255, 255, 255, 0.16);
+  --card-glow: rgba(96, 150, 255, 0.12);
+  --rail-bg: rgba(30, 30, 33, 0.55);
+  --rail-border: rgba(255, 255, 255, 0.14);
+  --inset: rgba(0, 0, 0, 0.22);
+  --inset-2: rgba(0, 0, 0, 0.18);
+  --inset-3: rgba(0, 0, 0, 0.18);
+  --inset-4: rgba(0, 0, 0, 0.22);
+  --header-bg: rgba(28, 28, 30, 0.9);
+  --popup-bg: rgba(32, 32, 35, 0.9);
+  --tip-bg: rgba(24, 24, 26, 0.9);
+}
+
 /* The OS asked for less transparency (macOS Reduce transparency): solid greys. */
 :root[data-theme='glass'].reduce-transparency {
   --pane-bg: var(--pane-solid);

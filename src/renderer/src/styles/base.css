@@ -29,6 +29,11 @@ body {
   overflow: hidden;
 }
 
+/* Native Glass: no painted room, only a scrim over the system's blur. */
+.native-glass body {
+  background: var(--native-scrim);
+}
+
 h1,
 h2,
 h3,

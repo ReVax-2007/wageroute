@@ -13,6 +13,7 @@ export function createFinanceApi(call: IpcCaller): FinanceApi {
     getAppInfo: () => call('app:info'),
     getDiagnostics: () => call('app:diagnostics'),
     getLegalTexts: () => call('app:legal'),
+    setWindowGlass: (on: boolean) => call('window:glass', on),
     getStorageLocation: () => call('storage:location'),
     chooseStorageDirectory: () => call('storage:choose'),
     applyStorageDirectory: (directory, mode) => call('storage:apply', directory, mode),

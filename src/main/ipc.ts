@@ -654,6 +654,26 @@ function statementMapping(
   }
 }
 
+/**
+ * Glass on macOS uses the system's own frosted material behind the window, the
+ * one Control Center sits on, instead of the painted room. The renderer lays a
+ * dark tint over it so text stays readable on any wallpaper. The window keeps a
+ * dark appearance while it is on so the material is the dark variant; turning
+ * it off hands the appearance back to the system.
+ */
+export function applyWindowGlass(window: BrowserWindow, on: boolean): void {
+  if (process.platform !== 'darwin') return
+  if (on) {
+    nativeTheme.themeSource = 'dark'
+    window.setBackgroundColor('#00000000')
+    window.setVibrancy('under-window', { animationDuration: 120 })
+  } else {
+    window.setVibrancy(null)
+    window.setBackgroundColor('#0b0e14')
+    nativeTheme.themeSource = 'system'
+  }
+}
+
 export function registerIpcHandlers(db: Database.Database): void {
   registeredChannels.clear()
   // Resolved per call: data:reset wipes the user row and re-seeds a fresh one,
@@ -700,6 +720,15 @@ export function registerIpcHandlers(db: Database.Database): void {
       logTail: recentLogTail(),
       counts
     }
+  })
+
+  handle('window:glass', (event, on) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+    if (!window || window.isDestroyed()) return false
+    const native =
+      on === true && process.platform === 'darwin' && !nativeTheme.prefersReducedTransparency
+    applyWindowGlass(window, native)
+    return native
   })
 
   handle('app:legal', () => {
