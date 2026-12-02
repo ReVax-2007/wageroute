@@ -3,6 +3,7 @@
 All notable changes to WageRoute are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) with the sections this project actually needs (`Added`, `Changed`, `Fixed`, `Removed`, `Known gaps`), and the release version numbers come from [docs/RELEASING.md](docs/RELEASING.md#semver-policy).
 
 > **Reading this file.** `package.json` only changes at release time, so commits between releases carry the *previous* version number. Inside an `## [Unreleased]` block, identify work by its commit or pull request, not by the app version. `Unreleased` means merged into `main` and shipped in no build yet — it is what the next installer contains.
+- **Glass on macOS uses the system's own glass.** With the Glass theme on a Mac, the window turns see-through and macOS blurs whatever is behind it, like Control Center. A dark tint and darker, rimmed tiles keep every label readable even over a white wallpaper. Other systems, and Macs with *Reduce transparency*, keep the painted Glass backdrop.
 
 ---
 

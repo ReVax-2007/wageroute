@@ -240,6 +240,11 @@ export interface FinanceApi {
   getAppInfo(): Promise<AppInfo>
   getDiagnostics(): Promise<AppDiagnostics>
   getLegalTexts(): Promise<LegalTexts>
+  /**
+   * Turns the window's native see-through material on (Glass) or off. Resolves
+   * true only when the OS drew it: macOS, with Reduce transparency off.
+   */
+  setWindowGlass(on: boolean): Promise<boolean>
   /** Where the ledger lives now, and whether that is the app's own folder. */
   getStorageLocation(): Promise<StorageLocationInfo>
   /** Opens the folder picker and inspects what is there; null when cancelled. */

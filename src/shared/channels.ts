@@ -52,6 +52,8 @@ export interface IpcContract {
   'app:info': { args: []; result: AppInfo }
   'app:diagnostics': { args: []; result: AppDiagnostics }
   'app:legal': { args: []; result: LegalTexts }
+  /** Glass on or off: macOS blurs the desktop behind the window. True when it did. */
+  'window:glass': { args: [boolean]; result: boolean }
   'storage:location': { args: []; result: StorageLocationInfo }
   'storage:choose': { args: []; result: StorageCandidate | null }
   'storage:apply': {
@@ -146,6 +148,7 @@ export const CHANNELS = [
   'app:info',
   'app:diagnostics',
   'app:legal',
+  'window:glass',
   'storage:location',
   'storage:choose',
   'storage:apply',

@@ -71,6 +71,14 @@ export default function App() {
     const apply = () => {
       const resolved = theme === 'system' ? (media.matches ? 'light' : 'dark') : theme
       document.documentElement.dataset.theme = resolved
+      // On macOS, Glass is the system's own frosted material behind the window.
+      // Only the main process knows whether the OS drew it, so the class waits
+      // for its answer; a test double or an older bridge simply leaves it off.
+      const root = document.documentElement
+      void window.api
+        ?.setWindowGlass?.(resolved === 'glass')
+        .then((native) => root.classList.toggle('native-glass', native === true))
+        .catch(() => root.classList.remove('native-glass'))
       try {
         localStorage.setItem('cfr-theme', resolved)
       } catch {
